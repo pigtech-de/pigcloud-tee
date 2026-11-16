@@ -134,11 +134,13 @@ install: $(BIN)
 	@echo "  3. systemctl status pigcloud-tee-scanner"
 
 uninstall:
-	systemctl stop pigcloud-tee-scanner.socket pigcloud-tee-scanner 2>/dev/null || true
-	systemctl disable pigcloud-tee-scanner.socket pigcloud-tee-scanner 2>/dev/null || true
+	systemctl stop pigcloud-tee-scanner.socket pigcloud-tee-scanner pigcloud-tee-signer.socket pigcloud-tee-signer 2>/dev/null || true
+	systemctl disable pigcloud-tee-scanner.socket pigcloud-tee-scanner pigcloud-tee-signer.socket pigcloud-tee-signer 2>/dev/null || true
 	rm -f $(PREFIX)/bin/$(BIN)
 	rm -f $(SYSTEMD_DIR)/pigcloud-tee-scanner.service
 	rm -f $(SYSTEMD_DIR)/pigcloud-tee-scanner.socket
+	rm -f $(SYSTEMD_DIR)/pigcloud-tee-signer.service
+	rm -f $(SYSTEMD_DIR)/pigcloud-tee-signer.socket
 	rm -f $(LOGROTATE_DIR)/pigcloud-tee-scanner
 	rm -rf $(SCRIPTS_DIR)
 	systemctl daemon-reload
