@@ -161,7 +161,7 @@ typedef struct {
 
 typedef struct {
     const char *prefix;
-    const char *extensions[256];
+    const char *extensions[512];
 } mime_prefix_t;
 
 /* All arrays are NULL-terminated. Defined in scanner_whitelist.c. */
@@ -205,6 +205,9 @@ def emit_source(data: dict) -> str:
     out.append("const mime_prefix_t PREFIX_MIMES[] = {")
     for prefix in PREFIX_BUCKETS:
         exts_for_prefix = sorted(data["prefix_to_exts"][prefix])
+        if len(exts_for_prefix) > 511:
+            print(f"gen_whitelist: {prefix} has {len(exts_for_prefix)} extensions; raise mime_prefix_t.extensions[]", file=sys.stderr)
+            sys.exit(1)
         out.append(f'    {{"{prefix}", {{{c_ext_list(exts_for_prefix)}, NULL}}}},')
     out.append("    {NULL, {NULL}}")
     out.append("};")
